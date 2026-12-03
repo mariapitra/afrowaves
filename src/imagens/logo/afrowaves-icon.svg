@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 200 200" role="img" aria-label="AfroWaves">
+<title>AfroWaves</title>
+<defs>
+  <linearGradient id="awPurple" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#C026D3"/><stop offset="1" stop-color="#7C3AED"/>
+  </linearGradient>
+  <linearGradient id="awBlue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#38BDF8"/>
+  </linearGradient>
+  <linearGradient id="awWave" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#A855F7"/><stop offset="0.55" stop-color="#7C3AED"/><stop offset="1" stop-color="#38BDF8"/>
+  </linearGradient>
+  <linearGradient id="awWaveDark" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#5B21B6"/><stop offset="1" stop-color="#2563EB"/>
+  </linearGradient>
+  <linearGradient id="awText" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8B5CF6"/><stop offset="0.6" stop-color="#6366F1"/><stop offset="1" stop-color="#38BDF8"/>
+  </linearGradient>
+</defs>
+  <path fill="url(#awPurple)" d="M22 150 L84 24 Q100 -6 116 24 L134 58 L114 70 L100 50 L54 150 Z"/>
+  <path fill="url(#awBlue)" d="M112 100 Q132 84 150 96 L180 150 L150 150 Z"/>
+  <path fill="url(#awWaveDark)" d="M54 94 C84 110 114 98 138 80 C152 70 164 68 178 74 C164 60 148 64 134 72 C110 88 84 102 54 94 Z"/>
+  <path fill="url(#awWave)" d="M40 80 C70 104 104 92 130 70 C150 54 172 50 188 80 C186 46 156 34 128 50 C100 68 72 90 40 80 Z"/>
+  <g fill="none" stroke="#E9E3FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="88" y="106" width="28" height="26" rx="5"/>
+    <path d="M96 101v9M108 101v9"/>
+  </g>
+  <g fill="#E9E3FF"><circle cx="96" cy="120" r="2.4"/><circle cx="102" cy="120" r="2.4"/><circle cx="108" cy="120" r="2.4"/>
+  <circle cx="96" cy="126" r="2.4"/><circle cx="102" cy="126" r="2.4"/><circle cx="108" cy="126" r="2.4"/></g>
+  <path fill="#A78BFA" d="M160 6 Q162 20 174 22 Q162 24 160 38 Q158 24 146 22 Q158 20 160 6 Z"/>
+  <path fill="#60A5FA" d="M184 30 Q185 37 191 38 Q185 39 184 46 Q183 39 177 38 Q183 37 184 30 Z"/>
+</svg>
