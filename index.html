@@ -1,381 +1,281 @@
 <!doctype html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Estudo de HTML</title>
-    <link rel="stylesheet" href="src/estilos/import.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="icon" href="src/favicon/favicon.ico" type="image/x-icon" />
-  </head>
-  <body>
-    <!-- Cabeçalho principal (igual em todas as páginas; nas pastas internas os caminhos começam por ../) -->
-    <header class="cabecalho">
-      <div class="cabecalho-conteudo">
-        <a class="cabecalho-logo" href="./index.html">
-          <img src="src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
-        </a>
 
-        <!-- Caixa escondida que abre e fecha o menu no telemóvel -->
-        <input type="checkbox" id="controlo-menu" class="controlo-menu" />
-        <label
-          for="controlo-menu"
-          class="botao-menu"
-          aria-label="Abrir ou fechar o menu"
-        >
-          <i class="fa-solid fa-bars"></i>
-        </label>
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Estudo de HTML</title>
+	<link rel="stylesheet" href="src/estilos/import.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+		integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+		crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<link rel="icon" href="src/favicon/favicon.ico" type="image/x-icon" />
+</head>
 
-        <nav class="menu-principal" aria-label="Menu principal">
-          <ul class="lista-menu">
-            <li>
-              <a class="link-menu link-menu-ativo" href="./index.html"
-                >Início</a
-              >
-            </li>
-            <li>
-              <a class="link-menu" href="./pages/explorar.html">Explorar</a>
-            </li>
-            <li>
-              <a class="link-menu" href="./pages/minhas-inscricoes.html"
-                >Minhas Inscrições</a
-              >
-            </li>
-            <li>
-              <a class="link-menu" href="./pages/gestao-eventos.html"
-                >Gestão de Eventos</a
-              >
-            </li>
-          </ul>
-        </nav>
+<body>
+	<!-- Cabeçalho principal (igual em todas as páginas; nas pastas internas os caminhos começam por ../) -->
+	<header class="cabecalho">
+		<div class="cabecalho-conteudo">
+			<a class="cabecalho-logo" href="./index.html">
+				<img src="src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
+			</a>
 
-        <div class="cabecalho-acoes">
-          <a
-            class="botao-pesquisa"
-            href="pages/explorar.html"
-            aria-label="Pesquisar eventos"
-          >
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </a>
-          <a class="botao-entrar" href="#">
-            <i class="fa-solid fa-user"></i>
-            <span class="texto-entrar">Entrar</span>
-          </a>
-        </div>
-      </div>
-    </header>
-    <main>
-      <!-- Secção principal (hero) -->
-      <section class="hero">
-        <div class="contentor hero-conteudo">
-          <div class="hero-texto">
-            <p class="etiqueta-hero">
-              <span class="ponto-etiqueta"></span>
-              Conecta • Participa • Descobre
-            </p>
+			<!-- Caixa escondida que abre e fecha o menu no telemóvel -->
+			<input type="checkbox" id="controlo-menu" class="controlo-menu" />
+			<label for="controlo-menu" class="botao-menu" aria-label="Abrir ou fechar o menu">
+				<i class="fa-solid fa-bars"></i>
+			</label>
 
-            <h1 class="titulo-hero">
-              Eventos que
-              <span class="titulo-destaque-roxo">inspiram,</span>
-              conexões que
-              <span class="titulo-destaque-colorido">transformam.</span>
-            </h1>
+			<nav class="menu-principal" aria-label="Menu principal">
+				<ul class="lista-menu">
+					<li>
+						<a class="link-menu link-menu-ativo" href="./index.html">Início</a>
+					</li>
+					<li>
+						<a class="link-menu" href="./pages/explorar.html">Explorar</a>
+					</li>
+					<li>
+						<a class="link-menu" href="./pages/minhas-inscricoes.html">Minhas Inscrições</a>
+					</li>
+					<li>
+						<a class="link-menu" href="./pages/gestao-eventos.html">Gestão de Eventos</a>
+					</li>
+				</ul>
+			</nav>
 
-            <p class="texto-hero">
-              Descobre, participa e faz parte de uma comunidade vibrante de
-              eventos e atividades.
-            </p>
+			<div class="cabecalho-acoes">
+				<a class="botao-pesquisa" href="pages/explorar.html" aria-label="Pesquisar eventos">
+					<i class="fa-solid fa-magnifying-glass"></i>
+				</a>
+				<a class="botao-entrar" href="#">
+					<i class="fa-solid fa-user"></i>
+					<span class="texto-entrar">Entrar</span>
+				</a>
+			</div>
+		</div>
+	</header>
+	<main>
+		<!-- Secção principal (hero) -->
+		<section class="hero">
+			<div class="contentor hero-conteudo">
+				<div class="hero-texto">
+					<p class="etiqueta-hero">
+						<span class="ponto-etiqueta"></span>
+						Conecta • Participa • Descobre
+					</p>
 
-            <div class="botoes-hero">
-              <a class="botao-principal" href="pages/explorar.html">
-                <i class="fa-regular fa-calendar"></i>
-                Explorar Eventos
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
-              <a class="botao-secundario" href="#categorias">
-                <i class="fa-solid fa-play"></i>
-                Saber Mais
-              </a>
-            </div>
-          </div>
+					<h1 class="titulo-hero">
+						Eventos que
+						<span class="titulo-destaque-roxo">inspiram,</span>
+						conexões que
+						<span class="titulo-destaque-colorido">transformam.</span>
+					</h1>
 
-          <!-- Imagem dos jovens com formas decorativas -->
-          <div class="hero-visual">
-            <div class="hero-circulo-gradiente"></div>
-            <div class="hero-circulo-laranja"></div>
-            <div class="hero-traco-rosa"></div>
-            <div class="hero-traco-laranja"></div>
-            <img
-              class="hero-imagem"
-              src="src/imagem/hero.png"
-              alt="Quatro jovens a sorrir"
-            />
-          </div>
-        </div>
-      </section>
+					<p class="texto-hero">
+						Descobre, participa e faz parte de uma comunidade vibrante de
+						eventos e atividades.
+					</p>
 
-      <!-- Secção de categorias -->
-      <section class="secao" id="categorias">
-        <div class="contentor">
-          <div class="cabecalho-secao">
-            <div>
-              <h2 class="titulo-secao">Explora por categoria</h2>
-              <p class="texto-secao">Escolhe a área que mais te interessa.</p>
-            </div>
-          </div>
+					<div class="botoes-hero">
+						<a class="botao-principal" href="pages/explorar.html">
+							<i class="fa-regular fa-calendar"></i>
+							Explorar Eventos
+							<i class="fa-solid fa-arrow-right"></i>
+						</a>
+						<a class="botao-secundario" href="#categorias">
+							<i class="fa-solid fa-play"></i>
+							Saber Mais
+						</a>
+					</div>
+				</div>
 
-          <div class="lista-categorias">
-            <a
-              class="cartao-categoria categoria-academico"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-graduation-cap"></i
-              ></span>
-              <span class="nome-categoria">Académico</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-cultural"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-palette"></i
-              ></span>
-              <span class="nome-categoria">Cultural</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-desporto"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-futbol"></i
-              ></span>
-              <span class="nome-categoria">Desporto</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-musica"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-music"></i
-              ></span>
-              <span class="nome-categoria">Música</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-negocios"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-briefcase"></i
-              ></span>
-              <span class="nome-categoria">Negócios</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-gastronomia"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-utensils"></i
-              ></span>
-              <span class="nome-categoria">Gastronomia</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-moda"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-shirt"></i
-              ></span>
-              <span class="nome-categoria">Moda</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-saude"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-heart"></i
-              ></span>
-              <span class="nome-categoria">Saúde</span>
-            </a>
-            <a
-              class="cartao-categoria categoria-comunidade"
-              href="pages/explorar.html"
-            >
-              <span class="icone-categoria"
-                ><i class="fa-solid fa-users"></i
-              ></span>
-              <span class="nome-categoria">Comunidade</span>
-            </a>
-          </div>
-        </div>
-      </section>
+				<!-- Imagem dos jovens com formas decorativas -->
+				<div class="hero-visual">
+					<div class="hero-circulo-gradiente"></div>
+					<div class="hero-circulo-laranja"></div>
+					<div class="hero-traco-rosa"></div>
+					<div class="hero-traco-laranja"></div>
+					<img class="hero-imagem" src="src/imagem/hero.png" alt="Quatro jovens a sorrir" />
+				</div>
+			</div>
+		</section>
 
-      <!-- Secção de eventos em destaque (eventos fictícios, só para demonstração) -->
-      <section class="secao" id="destaques">
-        <div class="contentor">
-          <div class="cabecalho-secao">
-            <div>
-              <h2 class="titulo-secao">Eventos em destaque</h2>
-              <p class="texto-secao">
-                Os eventos que estão a juntar mais pessoas.
-              </p>
-            </div>
-            <a class="link-ver-todos" href="./pages/explorar.html">
-              Ver todos
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
+		<!-- Secção de categorias -->
+		<section class="secao" id="categorias">
+			<div class="contentor">
+				<div class="cabecalho-secao">
+					<div>
+						<h2 class="titulo-secao">Explora por categoria</h2>
+						<p class="texto-secao">Escolhe a área que mais te interessa.</p>
+					</div>
+				</div>
 
-          <div class="lista-de-eventos">
-            <!-- Evento 1 -->
-            <article class="cartao-evento">
-              <div class="imagem-evento">
-                <img
-                  src="https://picsum.photos/seed/afrowaves-tech/640/400"
-                  alt="Angola Tech Summit 2027"
-                />
-                <span class="etiqueta-categoria categoria-academico"
-                  >Académico</span
-                >
-              </div>
-              <div class="corpo-evento">
-                <h3 class="titulo-evento">Angola Tech Summit 2027</h3>
-                <ul class="informacoes-evento">
-                  <li>
-                    <i class="fa-regular fa-calendar"></i> 15 de março de 2027
-                  </li>
-                  <li><i class="fa-regular fa-clock"></i> 09:00</li>
-                  <li><i class="fa-solid fa-location-dot"></i> Luanda</li>
-                </ul>
-                <div class="vagas-evento">
-                  <span>120 vagas disponíveis</span>
-                  <!-- A largura da barra será calculada com JavaScript mais tarde -->
-                  <div class="barra-vagas">
-                    <div
-                      class="barra-vagas-preenchida"
-                      style="width: 60%"
-                    ></div>
-                  </div>
-                </div>
-                <a class="botao-detalhes" href="./pages/detalhes-evento.html"
-                  >Ver detalhes</a
-                >
-              </div>
-            </article>
+				<div class="lista-categorias">
+					<a class="cartao-categoria categoria-academico" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-graduation-cap"></i></span>
+						<span class="nome-categoria">Académico</span>
+					</a>
+					<a class="cartao-categoria categoria-cultural" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-palette"></i></span>
+						<span class="nome-categoria">Cultural</span>
+					</a>
+					<a class="cartao-categoria categoria-desporto" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-futbol"></i></span>
+						<span class="nome-categoria">Desporto</span>
+					</a>
+					<a class="cartao-categoria categoria-musica" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-music"></i></span>
+						<span class="nome-categoria">Música</span>
+					</a>
+					<a class="cartao-categoria categoria-negocios" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-briefcase"></i></span>
+						<span class="nome-categoria">Negócios</span>
+					</a>
+					<a class="cartao-categoria categoria-gastronomia" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-utensils"></i></span>
+						<span class="nome-categoria">Gastronomia</span>
+					</a>
+					<a class="cartao-categoria categoria-moda" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-shirt"></i></span>
+						<span class="nome-categoria">Moda</span>
+					</a>
+					<a class="cartao-categoria categoria-saude" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-heart"></i></span>
+						<span class="nome-categoria">Saúde</span>
+					</a>
+					<a class="cartao-categoria categoria-comunidade" href="pages/explorar.html">
+						<span class="icone-categoria"><i class="fa-solid fa-users"></i></span>
+						<span class="nome-categoria">Comunidade</span>
+					</a>
+				</div>
+			</div>
+		</section>
 
-            <!-- Evento 2 -->
-            <article class="cartao-evento">
-              <div class="imagem-evento">
-                <img
-                  src="https://picsum.photos/seed/afrowaves-raizes/640/400"
-                  alt="Festival Raízes de África"
-                />
-                <span class="etiqueta-categoria categoria-cultural"
-                  >Cultural</span
-                >
-              </div>
-              <div class="corpo-evento">
-                <h3 class="titulo-evento">Festival Raízes de África</h3>
-                <ul class="informacoes-evento">
-                  <li>
-                    <i class="fa-regular fa-calendar"></i> 22 de maio de 2027
-                  </li>
-                  <li><i class="fa-regular fa-clock"></i> 16:00</li>
-                  <li><i class="fa-solid fa-location-dot"></i> Huambo</li>
-                </ul>
-                <div class="vagas-evento">
-                  <span>45 vagas disponíveis</span>
-                  <div class="barra-vagas">
-                    <div
-                      class="barra-vagas-preenchida"
-                      style="width: 85%"
-                    ></div>
-                  </div>
-                </div>
-                <a class="botao-detalhes" href="./pages/detalhes-evento.html"
-                  >Ver detalhes</a
-                >
-              </div>
-            </article>
+		<!-- Secção de eventos em destaque (eventos fictícios, só para demonstração) -->
+		<section class="secao" id="destaques">
+			<div class="contentor">
+				<div class="cabecalho-secao">
+					<div>
+						<h2 class="titulo-secao">Eventos em destaque</h2>
+						<p class="texto-secao">
+							Os eventos que estão a juntar mais pessoas.
+						</p>
+					</div>
+					<a class="link-ver-todos" href="./pages/explorar.html">
+						Ver todos
+						<i class="fa-solid fa-arrow-right"></i>
+					</a>
+				</div>
 
-            <!-- Evento 3 -->
-            <article class="cartao-evento">
-              <div class="imagem-evento">
-                <img
-                  src="https://picsum.photos/seed/afrowaves-basket/640/400"
-                  alt="AfroBasket Universitário"
-                />
-                <span class="etiqueta-categoria categoria-desporto"
-                  >Desporto</span
-                >
-              </div>
-              <div class="corpo-evento">
-                <h3 class="titulo-evento">AfroBasket Universitário</h3>
-                <ul class="informacoes-evento">
-                  <li>
-                    <i class="fa-regular fa-calendar"></i> 10 de abril de 2027
-                  </li>
-                  <li><i class="fa-regular fa-clock"></i> 14:00</li>
-                  <li><i class="fa-solid fa-location-dot"></i> Luanda</li>
-                </ul>
-                <div class="vagas-evento">
-                  <span>80 vagas disponíveis</span>
-                  <div class="barra-vagas">
-                    <div
-                      class="barra-vagas-preenchida"
-                      style="width: 40%"
-                    ></div>
-                  </div>
-                </div>
-                <a class="botao-detalhes" href="./pages/detalhes-evento.html"
-                  >Ver detalhes</a
-                >
-              </div>
-            </article>
+				<div class="lista-de-eventos">
+					<!-- Evento 1 -->
+					<article class="cartao-evento">
+						<div class="imagem-evento">
+							<img src="https://picsum.photos/seed/afrowaves-tech/640/400"
+								alt="Angola Tech Summit 2027" />
+							<span class="etiqueta-categoria categoria-academico">Académico</span>
+						</div>
+						<div class="corpo-evento">
+							<h3 class="titulo-evento">Angola Tech Summit 2027</h3>
+							<ul class="informacoes-evento">
+								<li>
+									<i class="fa-regular fa-calendar"></i> 15 de março de 2027
+								</li>
+								<li><i class="fa-regular fa-clock"></i> 09:00</li>
+								<li><i class="fa-solid fa-location-dot"></i> Luanda</li>
+							</ul>
+							<div class="vagas-evento">
+								<span>120 vagas disponíveis</span>
+								<!-- A largura da barra será calculada com JavaScript mais tarde -->
+								<div class="barra-vagas">
+									<div class="barra-vagas-preenchida" style="width: 60%"></div>
+								</div>
+							</div>
+							<a class="botao-detalhes" href="./pages/detalhes.html">Ver detalhes</a>
+						</div>
+					</article>
 
-            <!-- Evento 4 -->
-            <article class="cartao-evento">
-              <div class="imagem-evento">
-                <img
-                  src="https://picsum.photos/seed/afrowaves-jovens/640/400"
-                  alt="Jovens Empreendedores"
-                />
-                <span class="etiqueta-categoria categoria-negocios"
-                  >Negócios</span
-                >
-              </div>
-              <div class="corpo-evento">
-                <h3 class="titulo-evento">Jovens Empreendedores</h3>
-                <ul class="informacoes-evento">
-                  <li>
-                    <i class="fa-regular fa-calendar"></i> 6 de junho de 2027
-                  </li>
-                  <li><i class="fa-regular fa-clock"></i> 10:00</li>
-                  <li><i class="fa-solid fa-location-dot"></i> Benguela</li>
-                </ul>
-                <div class="vagas-evento">
-                  <span>60 vagas disponíveis</span>
-                  <div class="barra-vagas">
-                    <div
-                      class="barra-vagas-preenchida"
-                      style="width: 50%"
-                    ></div>
-                  </div>
-                </div>
-                <a class="botao-detalhes" href="./pages/detalhes-evento.html"
-                  >Ver detalhes</a
-                >
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-  </body>
+					<!-- Evento 2 -->
+					<article class="cartao-evento">
+						<div class="imagem-evento">
+							<img src="https://picsum.photos/seed/afrowaves-raizes/640/400"
+								alt="Festival Raízes de África" />
+							<span class="etiqueta-categoria categoria-cultural">Cultural</span>
+						</div>
+						<div class="corpo-evento">
+							<h3 class="titulo-evento">Festival Raízes de África</h3>
+							<ul class="informacoes-evento">
+								<li>
+									<i class="fa-regular fa-calendar"></i> 22 de maio de 2027
+								</li>
+								<li><i class="fa-regular fa-clock"></i> 16:00</li>
+								<li><i class="fa-solid fa-location-dot"></i> Huambo</li>
+							</ul>
+							<div class="vagas-evento">
+								<span>45 vagas disponíveis</span>
+								<div class="barra-vagas">
+									<div class="barra-vagas-preenchida" style="width: 85%"></div>
+								</div>
+							</div>
+							<a class="botao-detalhes" href="./pages/detalhes.html">Ver detalhes</a>
+						</div>
+					</article>
+
+					<!-- Evento 3 -->
+					<article class="cartao-evento">
+						<div class="imagem-evento">
+							<img src="https://picsum.photos/seed/afrowaves-basket/640/400"
+								alt="AfroBasket Universitário" />
+							<span class="etiqueta-categoria categoria-desporto">Desporto</span>
+						</div>
+						<div class="corpo-evento">
+							<h3 class="titulo-evento">AfroBasket Universitário</h3>
+							<ul class="informacoes-evento">
+								<li>
+									<i class="fa-regular fa-calendar"></i> 10 de abril de 2027
+								</li>
+								<li><i class="fa-regular fa-clock"></i> 14:00</li>
+								<li><i class="fa-solid fa-location-dot"></i> Luanda</li>
+							</ul>
+							<div class="vagas-evento">
+								<span>80 vagas disponíveis</span>
+								<div class="barra-vagas">
+									<div class="barra-vagas-preenchida" style="width: 40%"></div>
+								</div>
+							</div>
+							<a class="botao-detalhes" href="./pages/detalhes.html">Ver detalhes</a>
+						</div>
+					</article>
+
+					<!-- Evento 4 -->
+					<article class="cartao-evento">
+						<div class="imagem-evento">
+							<img src="https://picsum.photos/seed/afrowaves-jovens/640/400"
+								alt="Jovens Empreendedores" />
+							<span class="etiqueta-categoria categoria-negocios">Negócios</span>
+						</div>
+						<div class="corpo-evento">
+							<h3 class="titulo-evento">Jovens Empreendedores</h3>
+							<ul class="informacoes-evento">
+								<li>
+									<i class="fa-regular fa-calendar"></i> 6 de junho de 2027
+								</li>
+								<li><i class="fa-regular fa-clock"></i> 10:00</li>
+								<li><i class="fa-solid fa-location-dot"></i> Benguela</li>
+							</ul>
+							<div class="vagas-evento">
+								<span>60 vagas disponíveis</span>
+								<div class="barra-vagas">
+									<div class="barra-vagas-preenchida" style="width: 50%"></div>
+								</div>
+							</div>
+							<a class="botao-detalhes" href="./pages/detalhes.html">Ver detalhes</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+</body>
+
 </html>
