@@ -1,0 +1,243 @@
+/* ==========================================
+   PÁGINA MINHAS INSCRIÇÕES
+   Lista simples das inscrições do participante.
+   Cada inscrição é uma linha com imagem, dados
+   do evento, estado e ações.
+========================================== */
+
+/* Título da página, com o mesmo brilho suave das outras */
+.inscricoes-topo {
+  padding: var(--espaco-xxl) 0 var(--espaco-lg);
+  background: radial-gradient(
+    circle at 80% 0,
+    rgba(124, 58, 237, 0.3),
+    transparent 55%
+  );
+}
+
+.inscricoes-titulo {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.inscricoes-texto {
+  margin-top: var(--espaco-sm);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-grande);
+}
+
+/* ---------- Separadores (Todas, Ativas, Canceladas) ---------- */
+.separadores {
+  display: flex;
+  gap: var(--espaco-lg);
+  margin-bottom: var(--espaco-lg);
+  border-bottom: 1px solid var(--cor-borda-suave);
+  overflow-x: auto;
+}
+
+.separador {
+  padding: var(--espaco-md) 0;
+  font-size: var(--tamanho-texto);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--cor-texto-secundario);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    color var(--transicao-rapida),
+    border-color var(--transicao-rapida);
+}
+
+.separador:hover {
+  color: var(--cor-texto);
+}
+
+/* Separador escolhido */
+.separador-ativo {
+  color: var(--cor-texto);
+  border-bottom-color: var(--cor-roxo);
+}
+
+/* ---------- Lista de inscrições ---------- */
+.lista-inscricoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  padding-bottom: var(--espaco-xxl);
+}
+
+/* Uma inscrição: imagem | dados | ações */
+.inscricao-item {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espaco-lg);
+  padding: var(--espaco-md);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-grande);
+  transition: border-color var(--transicao-normal);
+}
+
+.inscricao-item:hover {
+  border-color: var(--cor-borda);
+}
+
+.inscricao-imagem {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--gradiente-imagem-em-falta);
+  border-radius: var(--raio-medio);
+}
+
+.inscricao-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inscricao-linha-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-sm) var(--espaco-md);
+}
+
+.inscricao-titulo {
+  font-size: var(--tamanho-texto-grande);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Estado da inscrição */
+.estado-inscricao {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: var(--raio-pilula);
+}
+
+.estado-ativa {
+  color: var(--cor-verde);
+}
+
+.estado-cancelada {
+  color: var(--cor-vermelho);
+}
+
+.inscricao-dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-xs) var(--espaco-lg);
+  margin-top: var(--espaco-sm);
+  font-size: var(--tamanho-texto-pequeno);
+  color: var(--cor-texto-secundario);
+}
+
+.inscricao-dados i {
+  width: 1rem;
+  margin-right: var(--espaco-xs);
+  color: var(--cor-azul-claro);
+  text-align: center;
+}
+
+.inscricao-registo {
+  margin-top: var(--espaco-sm);
+  font-size: 0.8rem;
+  color: var(--cor-texto-apagado);
+}
+
+/* Ações de cada inscrição */
+.inscricao-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  min-width: 11rem;
+}
+
+.botao-cancelar {
+  padding: 0.7rem;
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+  color: var(--cor-vermelho);
+  background: none;
+  border: 1px solid var(--cor-vermelho);
+  border-radius: var(--raio-pilula);
+  cursor: pointer;
+  transition:
+    background-color var(--transicao-rapida),
+    color var(--transicao-rapida);
+}
+
+.botao-cancelar:hover {
+  color: var(--cor-branco);
+  background-color: var(--cor-vermelho);
+}
+
+.botao-cancelar:active {
+  transform: scale(0.97);
+}
+
+/* Inscrição cancelada: aparência mais apagada */
+.inscricao-cancelada .inscricao-imagem,
+.inscricao-cancelada .inscricao-titulo {
+  opacity: 0.55;
+}
+
+/* ---------- Mensagem quando não há inscrições ---------- */
+.sem-inscricoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-md);
+  padding: var(--espaco-xxl) var(--espaco-lg);
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-grande);
+}
+
+.sem-inscricoes[hidden] {
+  display: none;
+}
+
+.sem-inscricoes h2 {
+  font-size: var(--tamanho-texto-grande);
+  color: var(--cor-texto);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+/* Tablet: as ações passam para baixo dos dados */
+@media (max-width: 800px) {
+  .inscricao-item {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--espaco-md);
+  }
+
+  .inscricao-acoes {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .inscricao-acoes > * {
+    flex: 1;
+  }
+}
+
+/* Telemóvel: imagem em cima, ocupando a largura toda */
+@media (max-width: 600px) {
+  .inscricao-item {
+    grid-template-columns: 1fr;
+  }
+
+  .inscricao-imagem {
+    aspect-ratio: 16 / 9;
+  }
+}

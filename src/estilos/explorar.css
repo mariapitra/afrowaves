@@ -1,0 +1,209 @@
+/* ==========================================
+   PÁGINA EXPLORAR
+   Pesquisa, filtros e lista de eventos.
+   Os cartões usam os estilos do style.css.
+========================================== */
+
+/* Brilho suave atrás do título, como na página inicial */
+.explorar-topo {
+  padding: var(--espaco-xxl) 0 var(--espaco-xl);
+  background: radial-gradient(
+    circle at 80% 0,
+    rgba(124, 58, 237, 0.3),
+    transparent 55%
+  );
+}
+
+.explorar-titulo {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.explorar-texto {
+  margin-top: var(--espaco-sm);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-grande);
+}
+
+/* ---------- Campos de formulário (pesquisa e filtros) ---------- */
+.campo {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: var(--tamanho-texto);
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-medio);
+  color-scheme: dark;
+  transition: border-color var(--transicao-rapida);
+}
+
+.campo:hover,
+.campo:focus-visible {
+  border-color: var(--cor-roxo-claro);
+  outline: none;
+}
+
+/* Barra de pesquisa com ícone e botão */
+.pesquisa-principal {
+  display: flex;
+  gap: var(--espaco-sm);
+  margin-top: var(--espaco-lg);
+  max-width: 40rem;
+}
+
+.pesquisa-campo {
+  position: relative;
+  flex: 1;
+}
+
+.pesquisa-campo i {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  color: var(--cor-texto-apagado);
+}
+
+.pesquisa-campo .campo {
+  padding-left: 2.75rem;
+}
+
+.pesquisa-principal .botao-principal {
+  border: 0;
+  font-size: var(--tamanho-texto);
+  cursor: pointer;
+}
+
+/* ---------- Botões de categoria ---------- */
+.lista-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-sm);
+}
+
+.chip-categoria {
+  padding: 0.5rem 1.1rem;
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 500;
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-pilula);
+  cursor: pointer;
+  transition:
+    border-color var(--transicao-rapida),
+    background-color var(--transicao-rapida);
+}
+
+.chip-categoria:hover {
+  border-color: var(--cor-roxo-claro);
+}
+
+/* Categoria escolhida */
+.chip-ativo {
+  background: var(--gradiente-botao);
+  border-color: transparent;
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  align-items: end;
+  gap: var(--espaco-md);
+  margin-top: var(--espaco-lg);
+  padding: var(--espaco-lg);
+  background-color: var(--cor-fundo-escuro);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-grande);
+}
+
+.filtro-rotulo {
+  display: block;
+  margin-bottom: var(--espaco-xs);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-texto-apagado);
+}
+
+.botao-limpar {
+  padding: 0.8rem 1rem;
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  background: none;
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-medio);
+  cursor: pointer;
+  transition:
+    color var(--transicao-rapida),
+    border-color var(--transicao-rapida);
+}
+
+.botao-limpar:hover {
+  color: var(--cor-texto);
+  border-color: var(--cor-texto-secundario);
+}
+
+/* ---------- Resultados ---------- */
+.resultados-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  margin: var(--espaco-xl) 0 var(--espaco-lg);
+}
+
+.resultados-total {
+  color: var(--cor-texto-secundario);
+}
+
+.resultados-total strong {
+  color: var(--cor-texto);
+}
+
+.ordenacao {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  font-size: var(--tamanho-texto-pequeno);
+  color: var(--cor-texto-secundario);
+}
+
+.ordenacao .campo {
+  width: auto;
+  padding: 0.55rem 0.9rem;
+}
+
+/* Espaço no fim da página */
+.explorar-lista {
+  padding-bottom: var(--espaco-xxl);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 600px) {
+  .pesquisa-principal {
+    flex-direction: column;
+  }
+
+  .resultados-cabecalho {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ordenacao,
+  .ordenacao .campo {
+    width: 100%;
+  }
+
+  .ordenacao {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

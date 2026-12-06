@@ -1,61 +1,404 @@
 <!doctype html>
-<html lang="en">
-
-<head>
+<html lang="pt-PT">
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Explorar</title>
+    <meta
+      name="description"
+      content="Pesquisa e filtra os eventos da AfroWaves por categoria, data, local e vagas."
+    />
+    <title>Explorar eventos | AfroWaves</title>
     <link rel="stylesheet" href="../src/estilos/import.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
-        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="icon" href="../src/favicon/favicon.ico" type="image/x-icon" />
-</head>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="icon"
+      href="../src/imagem/afrowaves-icon.svg"
+      type="image/svg+xml"
+    />
+  </head>
 
-<body>
-    <!-- Cabeçalho principal (igual em todas as páginas; nas pastas internas os caminhos começam por ../) -->
+  <body>
+    <!-- Cabeçalho principal (igual em todas as páginas) -->
     <header class="cabecalho">
-        <div class="cabecalho-conteudo">
-            <a class="cabecalho-logo" href="../index.html">
-                <img src="../src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
-            </a>
+      <div class="cabecalho-conteudo">
+        <a class="cabecalho-logo" href="../index.html">
+          <img src="../src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
+        </a>
 
-            <!-- Caixa escondida que abre e fecha o menu no telemóvel -->
-            <input type="checkbox" id="controlo-menu" class="controlo-menu" />
-            <label for="controlo-menu" class="botao-menu" aria-label="Abrir ou fechar o menu">
-                <i class="fa-solid fa-bars"></i>
-            </label>
+        <input type="checkbox" id="controlo-menu" class="controlo-menu" />
+        <label
+          for="controlo-menu"
+          class="botao-menu"
+          aria-label="Abrir ou fechar o menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </label>
 
-            <nav class="menu-principal" aria-label="Menu principal">
-                <ul class="lista-menu">
-                    <li>
-                        <a class="link-menu link-menu-ativo" href="./index.html">Início</a>
-                    </li>
-                    <li>
-                        <a class="link-menu" href="explorar.html">Explorar</a>
-                    </li>
-                    <li>
-                        <a class="link-menu" href="minhas-inscricoes.html">Minhas Inscrições</a>
-                    </li>
-                    <li>
-                        <a class="link-menu" href="gestao-eventos.html">Gestão de Eventos</a>
-                    </li>
-                </ul>
-            </nav>
+        <nav class="menu-principal" aria-label="Menu principal">
+          <ul class="lista-menu">
+            <li><a class="link-menu" href="../index.html">Início</a></li>
+            <li>
+              <a class="link-menu link-menu-ativo" href="explorar.html"
+                >Explorar</a
+              >
+            </li>
+            <li>
+              <a class="link-menu" href="minhas-inscricoes.html"
+                >Minhas Inscrições</a
+              >
+            </li>
+          </ul>
+        </nav>
 
-            <div class="cabecalho-acoes">
-                <a class="botao-pesquisa" href="pages/explorar.html" aria-label="Pesquisar eventos">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </a>
-                <a class="botao-entrar" href="#">
-                    <i class="fa-solid fa-user"></i>
-                    <span class="texto-entrar">Entrar</span>
-                </a>
-            </div>
+        <div class="cabecalho-acoes">
+          <a
+            class="botao-pesquisa"
+            href="explorar.html"
+            aria-label="Pesquisar eventos"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a class="botao-entrar" href="#">
+            <i class="fa-solid fa-user"></i>
+            <span class="texto-entrar">Entrar</span>
+          </a>
         </div>
+      </div>
     </header>
 
-    <main></main>
-</body>
+    <main>
+      <!-- Título e pesquisa por texto -->
+      <section class="explorar-topo">
+        <div class="contentor">
+          <h1 class="explorar-titulo">Explorar eventos</h1>
+          <p class="explorar-texto">
+            Pesquisa pelo nome e filtra por categoria, data, local e vagas.
+          </p>
 
+          <form class="pesquisa-principal" id="formulario-pesquisa">
+            <div class="pesquisa-campo">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                class="campo"
+                type="search"
+                id="campo-pesquisa"
+                placeholder="Pesquisar eventos pelo nome"
+                aria-label="Pesquisar eventos pelo nome"
+              />
+            </div>
+            <button class="botao-principal" type="submit">Pesquisar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Categorias e filtros (apenas visuais por agora) -->
+      <section class="contentor" aria-label="Filtros">
+        <div class="lista-chips" id="lista-categorias">
+          <button class="chip-categoria chip-ativo" type="button">Todas</button>
+          <button class="chip-categoria" type="button">Académico</button>
+          <button class="chip-categoria" type="button">Cultural</button>
+          <button class="chip-categoria" type="button">Desporto</button>
+          <button class="chip-categoria" type="button">Música</button>
+          <button class="chip-categoria" type="button">Negócios</button>
+          <button class="chip-categoria" type="button">Gastronomia</button>
+          <button class="chip-categoria" type="button">Moda</button>
+          <button class="chip-categoria" type="button">Saúde</button>
+          <button class="chip-categoria" type="button">Comunidade</button>
+        </div>
+
+        <form class="filtros" id="formulario-filtros">
+          <div>
+            <label class="filtro-rotulo" for="filtro-data">Data</label>
+            <input class="campo" type="date" id="filtro-data" />
+          </div>
+          <div>
+            <label class="filtro-rotulo" for="filtro-localizacao">Local</label>
+            <select class="campo" id="filtro-localizacao">
+              <option value="">Todas as cidades</option>
+              <option>Luanda</option>
+              <option>Huambo</option>
+              <option>Benguela</option>
+            </select>
+          </div>
+          <div>
+            <label class="filtro-rotulo" for="filtro-vagas">Vagas</label>
+            <select class="campo" id="filtro-vagas">
+              <option value="">Todos os eventos</option>
+              <option value="com-vagas">Só com vagas</option>
+            </select>
+          </div>
+          <button class="botao-limpar" type="reset">Limpar filtros</button>
+        </form>
+      </section>
+
+      <!-- Lista de eventos (eventos fictícios, só para demonstração) -->
+      <section class="contentor explorar-lista" aria-label="Lista de eventos">
+        <div class="resultados-cabecalho">
+          <p class="resultados-total" id="total-resultados">
+            <strong>8</strong> eventos encontrados
+          </p>
+          <div class="ordenacao">
+            <label for="ordenacao">Ordenar por</label>
+            <select class="campo" id="ordenacao">
+              <option>Data mais próxima</option>
+              <option>Nome (A–Z)</option>
+              <option>Mais vagas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lista-de-eventos" id="lista-de-eventos">
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-tech/640/400"
+                alt="Angola Tech Summit 2027"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-academico"
+                >Académico</span
+              >
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">Angola Tech Summit 2027</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 15 Mar, 2027 · 09:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Luanda</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>120 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 60%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-raizes/640/400"
+                alt="Festival Raízes de África"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-cultural"
+                >Cultural</span
+              >
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">Festival Raízes de África</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 22 Mai, 2027 · 16:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Huambo</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>45 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 85%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-basket/640/400"
+                alt="AfroBasket Universitário"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-desporto"
+                >Desporto</span
+              >
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">AfroBasket Universitário</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 10 Abr, 2027 · 14:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Luanda</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>80 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 40%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-jovens/640/400"
+                alt="Jovens Empreendedores"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-negocios"
+                >Negócios</span
+              >
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">Jovens Empreendedores</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 6 Jun, 2027 · 10:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Benguela</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>60 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 50%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-moda/640/400"
+                alt="Afro Fashion Experience"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-moda">Moda</span>
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">Afro Fashion Experience</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 18 Jul, 2027 · 19:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Luanda</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>30 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 90%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-ciencia/640/400"
+                alt="Feira de Ciência e Tecnologia"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-academico"
+                >Académico</span
+              >
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">Feira de Ciência e Tecnologia</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 4 Set, 2027 · 09:30
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Huambo</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>200 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 20%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-cultura/640/400"
+                alt="Festival da Cultura Jovem"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-cultural"
+                >Cultural</span
+              >
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">Festival da Cultura Jovem</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 20 Dez, 2027 · 18:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Luanda</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>320 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 36%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+
+          <article class="cartao-evento">
+            <div class="imagem-evento">
+              <img
+                src="https://picsum.photos/seed/afrowaves-semba/640/400"
+                alt="Noite de Semba ao Vivo"
+                loading="lazy"
+              />
+              <span class="etiqueta-categoria categoria-musica">Música</span>
+            </div>
+            <div class="corpo-evento">
+              <h2 class="titulo-evento">Noite de Semba ao Vivo</h2>
+              <ul class="informacoes-evento">
+                <li>
+                  <i class="fa-regular fa-calendar"></i> 11 Nov, 2027 · 20:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i> Benguela</li>
+              </ul>
+              <div class="vagas-evento">
+                <span>0 vagas disponíveis</span>
+                <div class="barra-vagas">
+                  <div class="barra-vagas-preenchida" style="width: 100%"></div>
+                </div>
+              </div>
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver detalhes</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

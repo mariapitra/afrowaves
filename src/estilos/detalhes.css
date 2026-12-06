@@ -1,477 +1,240 @@
 /* ==========================================
-   PÁGINA DE DETALHE DO FESTIVAL
+   PÁGINA DE DETALHES DO EVENTO
+   Serve para qualquer evento: o conteúdo muda,
+   a estrutura é sempre a mesma.
 ========================================== */
 
-.festival-pagina {
-  padding-top: var(--espaco-lg);
+.pagina-evento {
+  padding: var(--espaco-lg) 0 var(--espaco-xxl);
 }
 
-.festival-destaque {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(13rem, 0.55fr);
+/* Link simples para voltar à lista */
+.evento-voltar {
+  display: inline-flex;
   align-items: center;
-  gap: var(--espaco-xl);
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-md);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+  transition: color var(--transicao-rapida);
 }
 
-.festival-imagem {
-  position: relative;
-  min-height: 19rem;
-  height: 100%;
+.evento-voltar:hover {
+  color: var(--cor-texto);
+}
+
+/* Imagem principal em formato panorâmico */
+.evento-imagem {
   overflow: hidden;
+  aspect-ratio: 21 / 8;
   background: var(--gradiente-imagem-em-falta);
   border-radius: var(--raio-grande);
 }
 
-.festival-imagem::after {
-  position: absolute;
-  inset: 45% 0 0;
-  content: "";
-  background: linear-gradient(transparent, rgba(15, 13, 31, 0.78));
-}
-
-.festival-imagem img {
+.evento-imagem img {
   width: 100%;
   height: 100%;
-  min-height: 19rem;
   object-fit: cover;
 }
 
-.festival-voltar {
-  position: absolute;
-  z-index: 1;
-  top: var(--espaco-md);
-  left: var(--espaco-md);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espaco-sm);
-  padding: 0.45rem 0.9rem;
-  background-color: var(--cor-superficie-transparente);
-  border: 1px solid var(--cor-borda-suave);
-  border-radius: var(--raio-pilula);
-}
-
-.festival-introducao .etiqueta-hero {
-  display: inline-flex;
-}
-
-.festival-introducao .titulo-hero {
-  margin: var(--espaco-md) 0;
-  font-size: clamp(2rem, 3.2vw, 3.25rem);
-}
-
-.festival-introducao .titulo-destaque-colorido {
-  display: inline;
-}
-
-.festival-introducao .texto-hero {
-  font-size: var(--tamanho-texto-grande);
-  font-weight: 600;
-}
-
-.festival-factos {
+/* Grelha principal: texto à esquerda, inscrição à direita.
+   Cada zona tem um nome, o que facilita mudar a ordem no telemóvel. */
+.evento-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-areas:
+    "topo lateral"
+    "detalhes lateral";
+  column-gap: var(--espaco-xxl);
+  row-gap: var(--espaco-xl);
+  align-items: start;
   margin-top: var(--espaco-xl);
 }
 
-.festival-factos li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--espaco-sm);
-  padding: 0 var(--espaco-md);
-  border-right: 1px solid var(--cor-borda);
-  color: var(--cor-azul-claro);
+.evento-topo {
+  grid-area: topo;
 }
 
-.festival-factos li:first-child {
-  padding-left: 0;
+.evento-detalhes {
+  grid-area: detalhes;
 }
 
-.festival-factos li:last-child {
-  padding-right: 0;
-  border-right: 0;
+/* A caixa de inscrição acompanha a rolagem no computador */
+.evento-lateral {
+  grid-area: lateral;
+  position: sticky;
+  top: calc(var(--altura-cabecalho) + var(--espaco-lg));
 }
 
-.festival-factos li > i {
-  margin-top: 0.2rem;
-  font-size: 1.2rem;
-}
-
-.festival-factos span {
-  display: flex;
-  flex-direction: column;
-  color: var(--cor-texto-secundario);
+/* ---------- Cabeçalho do evento ---------- */
+.evento-categoria {
   font-size: var(--tamanho-texto-pequeno);
-  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.festival-factos strong {
-  color: var(--cor-texto);
+.evento-titulo {
+  margin: var(--espaco-sm) 0 var(--espaco-md);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.evento-resumo {
+  max-width: 40rem;
+  font-size: var(--tamanho-texto-grande);
+  color: var(--cor-texto-secundario);
+}
+
+/* Data, hora, local e vagas numa só linha, separados por filetes */
+.evento-factos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--espaco-lg);
+  margin-top: var(--espaco-xl);
+  padding: var(--espaco-lg) 0;
+  border-top: 1px solid var(--cor-borda-suave);
+  border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+.evento-factos dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-texto-apagado);
+}
+
+.evento-factos dd {
+  margin-top: var(--espaco-xs);
   font-weight: 600;
 }
 
-.cartao-inscricao,
-.cartao-detalhe {
+/* ---------- Secções de texto ---------- */
+.evento-secao + .evento-secao {
+  margin-top: var(--espaco-xl);
+}
+
+.evento-secao h2 {
+  margin-bottom: var(--espaco-md);
+  font-size: 1.35rem;
+}
+
+.evento-secao p {
+  max-width: 42rem;
+  color: var(--cor-texto-secundario);
+}
+
+.evento-secao p + p {
+  margin-top: var(--espaco-md);
+}
+
+/* Programa: hora à esquerda, atividade à direita */
+.evento-programa li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: var(--espaco-md);
+  padding: var(--espaco-md) 0;
+  border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+.evento-programa time {
+  font-weight: 600;
+  color: var(--cor-roxo-claro);
+}
+
+/* Organizador */
+.evento-organizador {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
+}
+
+.evento-organizador img {
+  flex: 0 0 3.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: var(--espaco-sm);
   background-color: var(--cor-superficie);
-  border: 1px solid var(--cor-borda-suave);
+  border-radius: 50%;
+}
+
+.evento-organizador h3 {
+  font-size: var(--tamanho-texto);
+}
+
+/* ---------- Caixa de inscrição ---------- */
+.caixa-inscricao {
+  padding: var(--espaco-lg);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
   border-radius: var(--raio-grande);
   box-shadow: var(--sombra-cartao);
 }
 
-.cartao-inscricao {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--espaco-md);
-  padding: var(--espaco-lg);
-  text-align: center;
-  background:
-    radial-gradient(circle at 0 0, rgba(124, 58, 237, 0.35), transparent 70%),
-    var(--cor-superficie);
-  border-color: var(--cor-borda);
-}
-
-.cartao-inscricao h2 {
-  align-self: flex-start;
-  font-size: var(--tamanho-texto-grande);
-}
-
-.cartao-inscricao h2 i {
-  color: var(--cor-rosa);
-}
-
-.cartao-inscricao p,
-.nota-inscricao {
-  color: var(--cor-texto-secundario);
-  font-size: var(--tamanho-texto-pequeno);
-}
-
-.preco-inscricao {
-  color: var(--cor-verde);
-  font-size: 1.65rem;
-}
-
-.cartao-inscricao .botao-principal {
-  width: 100%;
-  padding: 0.7rem 1rem;
-}
-
-.nota-inscricao {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-xs);
+.caixa-inscricao-rotulo {
   font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-texto-apagado);
 }
 
-.festival-informacoes {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr) minmax(16rem, 0.8fr);
-  align-items: stretch;
-  gap: var(--espaco-lg);
-  margin-top: var(--espaco-lg);
+.caixa-inscricao-preco {
+  display: block;
+  margin: var(--espaco-xs) 0 var(--espaco-lg);
+  font-size: 1.75rem;
 }
 
-.cartao-detalhe {
-  padding: var(--espaco-lg);
-}
-
-.titulo-cartao-detalhe {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-sm);
-  margin-bottom: var(--espaco-md);
-  font-size: var(--tamanho-texto-grande);
-}
-
-.titulo-cartao-detalhe i {
-  color: var(--cor-roxo-claro);
-}
-
-.festival-sobre > p {
-  color: var(--cor-texto-secundario);
-}
-
-.festival-expectativas {
-  margin-top: var(--espaco-md);
-  padding-top: var(--espaco-md);
-  border-top: 1px solid var(--cor-borda-suave);
-}
-
-.festival-expectativas h3,
-.partilhar-evento h3 {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-sm);
-  margin-bottom: var(--espaco-sm);
-  font-size: 1rem;
-}
-
-.festival-expectativas h3 i {
-  color: var(--cor-laranja);
-}
-
-.festival-expectativas ul {
-  display: grid;
-  gap: var(--espaco-xs);
-  color: var(--cor-texto-secundario);
-}
-
-.festival-expectativas li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--espaco-sm);
-}
-
-.festival-expectativas li i {
-  margin-top: 0.35rem;
-  color: var(--cor-roxo-claro);
-  font-size: 0.85rem;
-}
-
-.dados-organizador {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-md);
-}
-
-.dados-organizador > img {
-  flex: 0 0 4.5rem;
-  width: 4.5rem;
-  height: 4.5rem;
-  padding: var(--espaco-sm);
-  background-color: var(--cor-fundo-escuro);
-  border-radius: 50%;
-}
-
-.dados-organizador h3 {
+.caixa-inscricao-vagas {
   font-size: var(--tamanho-texto-pequeno);
-}
-
-.dados-organizador h3 i {
-  color: var(--cor-azul-claro);
-}
-
-.dados-organizador p {
-  margin-top: var(--espaco-xs);
   color: var(--cor-texto-secundario);
-  font-size: 0.8rem;
 }
 
-.redes-organizador,
-.botoes-partilha {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-sm);
-  margin-top: var(--espaco-sm);
-}
-
-.redes-organizador a {
-  color: var(--cor-roxo-claro);
-}
-
-.partilhar-evento {
+.caixa-inscricao .botao-principal {
+  width: 100%;
   margin-top: var(--espaco-lg);
-  padding-top: var(--espaco-md);
-  border-top: 1px solid var(--cor-borda-suave);
+  border: 0;
+  font-size: var(--tamanho-texto);
+  cursor: pointer;
 }
 
-.partilhar-evento h3 i {
-  color: var(--cor-azul-claro);
-}
-
-.botoes-partilha a {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  background-color: var(--cor-fundo-escuro);
-  border-radius: 50%;
-  transition: transform var(--transicao-rapida);
-}
-
-.botoes-partilha a:hover {
-  transform: translateY(-2px);
-}
-
-.botoes-partilha a:nth-child(1) {
-  color: var(--cor-verde);
-}
-
-.botoes-partilha a:nth-child(2) {
-  color: var(--cor-azul-claro);
-}
-
-.botoes-partilha a:nth-child(3) {
-  color: var(--cor-branco);
-}
-
-.botoes-partilha a:nth-child(4) {
-  color: var(--cor-roxo-claro);
-}
-
-.festival-resumo dl {
-  display: grid;
-  gap: var(--espaco-md);
-}
-
-.festival-resumo dl > div {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--espaco-sm);
-  padding-bottom: var(--espaco-md);
-  border-bottom: 1px solid var(--cor-borda-suave);
-}
-
-.festival-resumo dl > div:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.festival-resumo dt,
-.festival-resumo dd {
-  font-size: var(--tamanho-texto-pequeno);
-}
-
-.festival-resumo dt {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-sm);
-  color: var(--cor-texto-secundario);
-}
-
-.festival-resumo dt i {
-  width: 1.1rem;
-  font-size: 1rem;
-  text-align: center;
-}
-
-.festival-resumo dd {
-  max-width: 55%;
-  text-align: right;
-}
-
-.eventos-relacionados {
-  padding-top: var(--espaco-lg);
-}
-
-.eventos-relacionados .cabecalho-secao {
-  align-items: center;
-  margin-bottom: var(--espaco-md);
-}
-
-.eventos-relacionados .titulo-secao {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-sm);
-  font-size: 1.5rem;
-}
-
+/* ---------- Eventos relacionados ---------- */
 .eventos-relacionados .lista-de-eventos {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.eventos-relacionados .corpo-evento {
-  gap: var(--espaco-sm);
-  padding: var(--espaco-md);
-}
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
 
-/* Computador pequeno e tablet grande */
-@media (max-width: 1199px) {
-    .festival-destaque {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .festival-imagem {
-        min-height: 22rem;
-    }
-
-    .cartao-inscricao {
-        grid-column: 2;
-    }
-
-    .festival-informacoes {
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    }
-
-    .festival-resumo {
-        grid-column: 1 / -1;
-    }
-}
-
-/* Tablet e telemóvel: o hero passa para uma só coluna */
-@media (max-width: 900px){
-    .festival-destaque {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--espaco-lg);
+/* Tablet e telemóvel: uma só coluna, com a inscrição logo a seguir ao topo */
+@media (max-width: 900px) {
+  .evento-imagem {
+    aspect-ratio: 16 / 9;
   }
 
-  .festival-imagem {
-    grid-column: 1 / -1;
-    min-height: 18rem;
-    max-height: 26rem;
+  .evento-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "topo"
+      "lateral"
+      "detalhes";
   }
 
-  .festival-imagem img {
-    min-height: 18rem;
-  }
-
-  .cartao-inscricao {
-    grid-column: auto;
-  }
-
-  .festival-informacoes {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .festival-sobre {
-    grid-column: 1 / -1;
-  }
-
-  .festival-resumo {
-    grid-column: auto;
+  .evento-lateral {
+    position: static;
   }
 }
 
-/* Telemóvel */
-@media (max-width: 600px) {
-    .festival-destaque,
-    .festival-informacoes {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 800px) {
+  .eventos-relacionados .lista-de-eventos {
+    grid-template-columns: 1fr;
+  }
+}
 
-    .festival-imagem,
-    .festival-sobre,
-    .festival-resumo {
-        grid-column: auto;
-    }
-
-    .festival-imagem {
-        min-height: 15rem;
-    }
-
-    .festival-imagem img {
-        min-height: 15rem;
-    }
-
-    .festival-introducao .titulo-hero {
-        font-size: 2.25rem;
-    }
-
-    .festival-factos {
-        grid-template-columns: 1fr;
-        gap: var(--espaco-sm);
-        margin-top: var(--espaco-lg);
-    }
-
-    .festival-factos li,
-    .festival-factos li:first-child,
-    .festival-factos li:last-child {
-        padding: var(--espaco-xs) 0;
-        border-right: 0;
-    }
-
-    .eventos-relacionados .lista-de-eventos {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 480px) {
+  .evento-programa li {
+    grid-template-columns: 4rem 1fr;
+    gap: var(--espaco-sm);
+  }
 }

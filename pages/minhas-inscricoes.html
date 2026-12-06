@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Consulta os eventos em que estás inscrito na AfroWaves."
+    />
+    <title>Minhas inscrições | AfroWaves</title>
+    <link rel="stylesheet" href="../src/estilos/import.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="icon"
+      href="../src/imagem/afrowaves-icon.svg"
+      type="image/svg+xml"
+    />
+  </head>
+
+  <body>
+    <!-- Cabeçalho principal (igual em todas as páginas) -->
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a class="cabecalho-logo" href="../index.html">
+          <img src="../src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
+        </a>
+
+        <input type="checkbox" id="controlo-menu" class="controlo-menu" />
+        <label
+          for="controlo-menu"
+          class="botao-menu"
+          aria-label="Abrir ou fechar o menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <nav class="menu-principal" aria-label="Menu principal">
+          <ul class="lista-menu">
+            <li><a class="link-menu" href="../index.html">Início</a></li>
+            <li><a class="link-menu" href="explorar.html">Explorar</a></li>
+            <li>
+              <a class="link-menu link-menu-ativo" href="minhas-inscricoes.html"
+                >Minhas Inscrições</a
+              >
+            </li>
+            <li>
+              <a class="link-menu" href="gestao-eventos.html"
+                >Gestão de Eventos</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <div class="cabecalho-acoes">
+          <a
+            class="botao-pesquisa"
+            href="explorar.html"
+            aria-label="Pesquisar eventos"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a class="botao-entrar" href="#">
+            <i class="fa-solid fa-user"></i>
+            <span class="texto-entrar">Entrar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Título da página -->
+      <section class="inscricoes-topo">
+        <div class="contentor">
+          <h1 class="inscricoes-titulo">Minhas inscrições</h1>
+          <p class="inscricoes-texto">
+            Consulta os eventos em que estás inscrito e cancela se não puderes
+            ir.
+          </p>
+        </div>
+      </section>
+
+      <section class="contentor" aria-label="Lista de inscrições">
+        <!-- Separadores por estado (apenas visuais por agora) -->
+        <div class="separadores" id="separadores-estado">
+          <button class="separador separador-ativo" type="button">
+            Todas (5)
+          </button>
+          <button class="separador" type="button">Ativas (4)</button>
+          <button class="separador" type="button">Canceladas (1)</button>
+        </div>
+
+        <!-- Inscrições fictícias, só para demonstração -->
+        <div class="lista-inscricoes" id="lista-inscricoes">
+          <article class="inscricao-item">
+            <div class="inscricao-imagem">
+              <img
+                src="https://picsum.photos/seed/afrowaves-tech/480/360"
+                alt="Angola Tech Summit 2027"
+                loading="lazy"
+              />
+            </div>
+            <div class="inscricao-info">
+              <div class="inscricao-linha-titulo">
+                <h2 class="inscricao-titulo">Angola Tech Summit 2027</h2>
+                <span class="estado-inscricao estado-ativa">Ativa</span>
+              </div>
+              <ul class="inscricao-dados">
+                <li>
+                  <i class="fa-regular fa-calendar"></i>15 Mar, 2027 · 09:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i>Luanda</li>
+              </ul>
+              <p class="inscricao-registo">Inscrito a 3 Dez, 2026</p>
+            </div>
+            <div class="inscricao-acoes">
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver evento</a
+              >
+              <button class="botao-cancelar" type="button">
+                Cancelar inscrição
+              </button>
+            </div>
+          </article>
+
+          <article class="inscricao-item">
+            <div class="inscricao-imagem">
+              <img
+                src="https://picsum.photos/seed/afrowaves-raizes/480/360"
+                alt="Festival Raízes de África"
+                loading="lazy"
+              />
+            </div>
+            <div class="inscricao-info">
+              <div class="inscricao-linha-titulo">
+                <h2 class="inscricao-titulo">Festival Raízes de África</h2>
+                <span class="estado-inscricao estado-ativa">Ativa</span>
+              </div>
+              <ul class="inscricao-dados">
+                <li>
+                  <i class="fa-regular fa-calendar"></i>22 Mai, 2027 · 16:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i>Huambo</li>
+              </ul>
+              <p class="inscricao-registo">Inscrito a 28 Nov, 2026</p>
+            </div>
+            <div class="inscricao-acoes">
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver evento</a
+              >
+              <button class="botao-cancelar" type="button">
+                Cancelar inscrição
+              </button>
+            </div>
+          </article>
+
+          <article class="inscricao-item">
+            <div class="inscricao-imagem">
+              <img
+                src="https://picsum.photos/seed/afrowaves-cultura/480/360"
+                alt="Festival da Cultura Jovem"
+                loading="lazy"
+              />
+            </div>
+            <div class="inscricao-info">
+              <div class="inscricao-linha-titulo">
+                <h2 class="inscricao-titulo">Festival da Cultura Jovem</h2>
+                <span class="estado-inscricao estado-ativa">Ativa</span>
+              </div>
+              <ul class="inscricao-dados">
+                <li>
+                  <i class="fa-regular fa-calendar"></i>20 Dez, 2027 · 18:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i>Luanda</li>
+              </ul>
+              <p class="inscricao-registo">Inscrito a 1 Dez, 2026</p>
+            </div>
+            <div class="inscricao-acoes">
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver evento</a
+              >
+              <button class="botao-cancelar" type="button">
+                Cancelar inscrição
+              </button>
+            </div>
+          </article>
+
+          <article class="inscricao-item">
+            <div class="inscricao-imagem">
+              <img
+                src="https://picsum.photos/seed/afrowaves-jovens/480/360"
+                alt="Jovens Empreendedores"
+                loading="lazy"
+              />
+            </div>
+            <div class="inscricao-info">
+              <div class="inscricao-linha-titulo">
+                <h2 class="inscricao-titulo">Jovens Empreendedores</h2>
+                <span class="estado-inscricao estado-ativa">Ativa</span>
+              </div>
+              <ul class="inscricao-dados">
+                <li>
+                  <i class="fa-regular fa-calendar"></i>6 Jun, 2027 · 10:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i>Benguela</li>
+              </ul>
+              <p class="inscricao-registo">Inscrito a 30 Nov, 2026</p>
+            </div>
+            <div class="inscricao-acoes">
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver evento</a
+              >
+              <button class="botao-cancelar" type="button">
+                Cancelar inscrição
+              </button>
+            </div>
+          </article>
+
+          <!-- Inscrição cancelada: não tem o botão de cancelar -->
+          <article class="inscricao-item inscricao-cancelada">
+            <div class="inscricao-imagem">
+              <img
+                src="https://picsum.photos/seed/afrowaves-basket/480/360"
+                alt="AfroBasket Universitário"
+                loading="lazy"
+              />
+            </div>
+            <div class="inscricao-info">
+              <div class="inscricao-linha-titulo">
+                <h2 class="inscricao-titulo">AfroBasket Universitário</h2>
+                <span class="estado-inscricao estado-cancelada">Cancelada</span>
+              </div>
+              <ul class="inscricao-dados">
+                <li>
+                  <i class="fa-regular fa-calendar"></i>10 Abr, 2027 · 14:00
+                </li>
+                <li><i class="fa-solid fa-location-dot"></i>Luanda</li>
+              </ul>
+              <p class="inscricao-registo">Inscrito a 20 Nov, 2026</p>
+            </div>
+            <div class="inscricao-acoes">
+              <a class="botao-detalhes" href="detalhes-evento.html"
+                >Ver evento</a
+              >
+            </div>
+          </article>
+        </div>
+
+        <!-- Mostrada pelo JavaScript quando não houver inscrições -->
+        <div class="sem-inscricoes" id="sem-inscricoes" hidden>
+          <h2>Ainda não tens inscrições</h2>
+          <p>Encontra um evento que te interesse e garante o teu lugar.</p>
+          <a class="botao-principal" href="explorar.html">Explorar eventos</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
