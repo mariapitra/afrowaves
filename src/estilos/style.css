@@ -118,27 +118,35 @@ a:focus-visible {
 .categoria-academico {
   color: var(--cor-categoria-academico);
 }
+
 .categoria-cultural {
   color: var(--cor-categoria-cultural);
 }
+
 .categoria-desporto {
   color: var(--cor-categoria-desporto);
 }
+
 .categoria-musica {
   color: var(--cor-categoria-musica);
 }
+
 .categoria-negocios {
   color: var(--cor-categoria-negocios);
 }
+
 .categoria-gastronomia {
   color: var(--cor-categoria-gastronomia);
 }
+
 .categoria-moda {
   color: var(--cor-categoria-moda);
 }
+
 .categoria-saude {
   color: var(--cor-categoria-saude);
 }
+
 .categoria-comunidade {
   color: var(--cor-categoria-comunidade);
 }
@@ -152,11 +160,9 @@ a:focus-visible {
   overflow: hidden;
   min-height: calc(100vh - var(--altura-cabecalho));
   background:
-    radial-gradient(
-      circle at 78% 35%,
+    radial-gradient(circle at 78% 35%,
       rgba(124, 58, 237, 0.35),
-      transparent 55%
-    ),
+      transparent 55%),
     radial-gradient(circle at 5% 95%, rgba(37, 99, 235, 0.22), transparent 45%);
 }
 
@@ -210,21 +216,17 @@ a:focus-visible {
 }
 
 .titulo-destaque-roxo {
-  background-image: linear-gradient(
-    90deg,
-    var(--cor-roxo),
-    var(--cor-roxo-claro)
-  );
+  background-image: linear-gradient(90deg,
+      var(--cor-roxo),
+      var(--cor-roxo-claro));
 }
 
 .titulo-destaque-colorido {
-  background-image: linear-gradient(
-    90deg,
-    var(--cor-azul),
-    var(--cor-roxo-claro),
-    var(--cor-rosa),
-    var(--cor-laranja)
-  );
+  background-image: linear-gradient(90deg,
+      var(--cor-azul),
+      var(--cor-roxo-claro),
+      var(--cor-rosa),
+      var(--cor-laranja));
 }
 
 .texto-hero {
@@ -457,6 +459,7 @@ a:focus-visible {
 }
 
 .botao-detalhes {
+  color: var(--cor-texto);
   padding: 0.7rem;
   text-align: center;
   font-weight: 600;
