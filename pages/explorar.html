@@ -1,13 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AfroWaves</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explorar</title>
+    <link rel="stylesheet" href="../src/estilos/import.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="../src/favicon/favicon.ico" type="image/x-icon" />
 </head>
 <body>
-   <header>
-        
-   </header>
+   <!-- Cabeçalho principal (igual em todas as páginas; nas pastas internas os caminhos começam por ../) -->
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a class="cabecalho-logo" href="../index.html">
+          <img src="../src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
+        </a>
+
+        <!-- Caixa escondida que abre e fecha o menu no telemóvel -->
+        <input type="checkbox" id="controlo-menu" class="controlo-menu" />
+        <label
+          for="controlo-menu"
+          class="botao-menu"
+          aria-label="Abrir ou fechar o menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <nav class="menu-principal" aria-label="Menu principal">
+          <ul class="lista-menu">
+            <li>
+              <a class="link-menu link-menu-ativo" href="./index.html"
+                >Início</a
+              >
+            </li>
+            <li>
+              <a class="link-menu" href="./pages/explorar.html">Explorar</a>
+            </li>
+            <li>
+              <a class="link-menu" href="./pages/minhas-inscricoes.html"
+                >Minhas Inscrições</a
+              >
+            </li>
+            <li>
+              <a class="link-menu" href="./pages/gestao-eventos.html"
+                >Gestão de Eventos</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <div class="cabecalho-acoes">
+          <a
+            class="botao-pesquisa"
+            href="pages/explorar.html"
+            aria-label="Pesquisar eventos"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a class="botao-entrar" href="#">
+            <i class="fa-solid fa-user"></i>
+            <span class="texto-entrar">Entrar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+    </main>
 </body>
 </html>
