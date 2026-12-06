@@ -1,0 +1,537 @@
+/* ==========================================
+   ESTILOS GLOBAIS
+   Base da página, contentor, botões e cartões
+   partilhados por todas as páginas.
+========================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: var(--tamanho-texto);
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+/* Imagens nunca ultrapassam a largura da caixa onde estão */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Caixa que centra o conteúdo e limita a largura */
+.contentor {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 var(--espaco-xl);
+}
+
+/* Contorno visível ao navegar com o teclado */
+a:focus-visible {
+  outline: 2px solid var(--cor-azul-claro);
+  outline-offset: 2px;
+}
+
+/* ---------- Botões ---------- */
+.botao-principal,
+.botao-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-sm);
+  padding: 0.9rem 1.75rem;
+  font-weight: 600;
+  border-radius: var(--raio-pilula);
+  transition:
+    transform var(--transicao-rapida),
+    box-shadow var(--transicao-rapida),
+    background-color var(--transicao-rapida);
+}
+
+.botao-principal {
+  color: var(--cor-branco);
+  background: var(--gradiente-botao);
+  box-shadow: var(--sombra-botao);
+}
+
+.botao-secundario {
+  border: 1px solid var(--cor-texto-secundario);
+}
+
+.botao-principal:hover,
+.botao-secundario:hover {
+  transform: translateY(-2px);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-superficie);
+}
+
+.botao-principal:active,
+.botao-secundario:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Títulos de secção ---------- */
+.secao {
+  padding: var(--espaco-xxl) 0;
+}
+
+.cabecalho-secao {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  margin-bottom: var(--espaco-xl);
+}
+
+.titulo-secao {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.texto-secao {
+  margin-top: var(--espaco-sm);
+  color: var(--cor-texto-secundario);
+}
+
+.link-ver-todos {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--cor-roxo-claro);
+  transition: color var(--transicao-rapida);
+}
+
+.link-ver-todos:hover {
+  color: var(--cor-azul-claro);
+}
+
+/* ---------- Cores das categorias ----------
+   Cada classe define a cor usada nos ícones e nas etiquetas. */
+.categoria-academico {
+  color: var(--cor-categoria-academico);
+}
+.categoria-cultural {
+  color: var(--cor-categoria-cultural);
+}
+.categoria-desporto {
+  color: var(--cor-categoria-desporto);
+}
+.categoria-musica {
+  color: var(--cor-categoria-musica);
+}
+.categoria-negocios {
+  color: var(--cor-categoria-negocios);
+}
+.categoria-gastronomia {
+  color: var(--cor-categoria-gastronomia);
+}
+.categoria-moda {
+  color: var(--cor-categoria-moda);
+}
+.categoria-saude {
+  color: var(--cor-categoria-saude);
+}
+.categoria-comunidade {
+  color: var(--cor-categoria-comunidade);
+}
+
+/* ==========================================
+   PÁGINA INICIAL — HERO
+========================================== */
+
+/* Fundo com brilhos suaves de roxo e azul */
+.hero {
+  overflow: hidden;
+  min-height: calc(100vh - var(--altura-cabecalho));
+  background:
+    radial-gradient(
+      circle at 78% 35%,
+      rgba(124, 58, 237, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(circle at 5% 95%, rgba(37, 99, 235, 0.22), transparent 45%);
+}
+
+/* Duas colunas: texto à esquerda, imagem à direita */
+.hero-conteudo {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: var(--espaco-xl);
+  min-height: inherit;
+}
+
+.hero-texto {
+  padding: var(--espaco-xl) 0;
+}
+
+/* Etiqueta pequena acima do título */
+.etiqueta-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding: 0.5rem 1.1rem;
+  color: var(--cor-roxo-claro);
+  font-size: var(--tamanho-texto-pequeno);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+}
+
+.ponto-etiqueta {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--cor-roxo);
+  border-radius: 50%;
+}
+
+.titulo-hero {
+  margin: var(--espaco-lg) 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* Palavras do título com texto em gradiente */
+.titulo-destaque-roxo,
+.titulo-destaque-colorido {
+  display: block;
+  width: fit-content;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.titulo-destaque-roxo {
+  background-image: linear-gradient(
+    90deg,
+    var(--cor-roxo),
+    var(--cor-roxo-claro)
+  );
+}
+
+.titulo-destaque-colorido {
+  background-image: linear-gradient(
+    90deg,
+    var(--cor-azul),
+    var(--cor-roxo-claro),
+    var(--cor-rosa),
+    var(--cor-laranja)
+  );
+}
+
+.texto-hero {
+  max-width: 34rem;
+  font-size: var(--tamanho-texto-grande);
+  color: var(--cor-texto-secundario);
+}
+
+.botoes-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-md);
+  margin-top: var(--espaco-xl);
+}
+
+/* Imagem dos jovens e formas decorativas atrás dela */
+.hero-visual {
+  position: relative;
+  align-self: end;
+}
+
+.hero-imagem {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hero-circulo-gradiente {
+  position: absolute;
+  top: 5%;
+  right: 0;
+  width: 85%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--cor-azul), var(--cor-roxo));
+  opacity: 0.55;
+}
+
+.hero-circulo-laranja {
+  position: absolute;
+  right: -4%;
+  bottom: 22%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--cor-laranja), var(--cor-rosa));
+}
+
+.hero-traco-rosa,
+.hero-traco-laranja {
+  position: absolute;
+  z-index: 1;
+  width: 1.75rem;
+  height: 0.3rem;
+  border-radius: var(--raio-pilula);
+  transform: rotate(-35deg);
+}
+
+.hero-traco-rosa {
+  top: 18%;
+  right: 3%;
+  background-color: var(--cor-rosa);
+}
+
+.hero-traco-laranja {
+  top: 14%;
+  right: 6%;
+  transform: rotate(-65deg);
+  background-color: var(--cor-laranja);
+}
+
+/* ==========================================
+   CATEGORIAS DE EVENTOS
+========================================== */
+
+.lista-categorias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-md);
+}
+
+.cartao-categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-lg) var(--espaco-sm);
+  text-align: center;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-grande);
+  transition:
+    transform var(--transicao-normal),
+    border-color var(--transicao-normal);
+}
+
+.cartao-categoria:hover {
+  transform: translateY(-4px);
+  border-color: currentColor;
+}
+
+/* O círculo do ícone usa a cor da categoria (currentColor) */
+.icone-categoria {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.35rem;
+  background-color: var(--cor-fundo);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.nome-categoria {
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-pequeno);
+  font-weight: 600;
+}
+
+/* ==========================================
+   EVENTOS EM DESTAQUE
+========================================== */
+
+.lista-de-eventos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-lg);
+}
+
+/* Estilos dos cartões de eventos */
+.cartao-evento {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-cartao);
+  transition: transform var(--transicao-normal);
+}
+
+.cartao-evento:hover {
+  transform: translateY(-4px);
+}
+
+/* O gradiente aparece se a imagem não carregar */
+.imagem-evento {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--gradiente-imagem-em-falta);
+}
+
+.imagem-evento img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transicao-normal);
+}
+
+.cartao-evento:hover .imagem-evento img {
+  transform: scale(1.05);
+}
+
+.etiqueta-categoria {
+  position: absolute;
+  top: var(--espaco-md);
+  left: var(--espaco-md);
+  padding: 0.25rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--cor-superficie-transparente);
+  border: 1px solid currentColor;
+  border-radius: var(--raio-pilula);
+}
+
+.corpo-evento {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--espaco-md);
+  padding: var(--espaco-lg);
+}
+
+.titulo-evento {
+  font-size: var(--tamanho-texto-grande);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.informacoes-evento {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-pequeno);
+}
+
+.informacoes-evento li {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.informacoes-evento i {
+  width: 1rem;
+  color: var(--cor-azul-claro);
+  text-align: center;
+}
+
+/* Barra que mostra quantas vagas já foram ocupadas */
+.vagas-evento {
+  margin-top: auto;
+  font-size: var(--tamanho-texto-pequeno);
+  color: var(--cor-texto-apagado);
+}
+
+.barra-vagas {
+  height: 0.5rem;
+  margin-top: var(--espaco-sm);
+  overflow: hidden;
+  background-color: var(--cor-borda-suave);
+  border-radius: var(--raio-pilula);
+}
+
+.barra-vagas-preenchida {
+  height: 100%;
+  background: var(--gradiente-principal);
+}
+
+.botao-detalhes {
+  padding: 0.7rem;
+  text-align: center;
+  font-weight: 600;
+  border: 1px solid var(--cor-roxo);
+  border-radius: var(--raio-pilula);
+  transition: background-color var(--transicao-rapida);
+}
+
+.botao-detalhes:hover {
+  background-color: var(--cor-roxo);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+/* Computador pequeno e tablet grande */
+@media (max-width: 1199px) {
+  .lista-de-eventos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Computador grande: nove categorias numa só linha */
+@media (min-width: 1100px) {
+  .lista-categorias {
+    grid-template-columns: repeat(9, 1fr);
+  }
+}
+
+/* Tablet e telemóvel: o hero passa para uma só coluna */
+@media (max-width: 900px) {
+  .contentor {
+    padding: 0 var(--espaco-lg);
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-conteudo {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-texto {
+    padding: var(--espaco-lg) 0 0;
+  }
+
+  .hero-visual {
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+}
+
+/* Telemóvel */
+@media (max-width: 600px) {
+  .lista-de-eventos {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho-secao {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .botoes-hero a {
+    flex: 1 1 100%;
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
