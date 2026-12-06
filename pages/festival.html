@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Descobre o Festival da Cultura Jovem em Luanda e garante o teu lugar."
+    />
+    <title>Festival da Cultura Jovem | AfroWaves</title>
+    <link rel="stylesheet" href="../src/estilos/import.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="icon" href="../src/imagem/afrowaves-icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <a class="cabecalho-logo" href="../index.html">
+          <img src="../src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
+        </a>
+
+        <input type="checkbox" id="controlo-menu" class="controlo-menu" />
+        <label
+          for="controlo-menu"
+          class="botao-menu"
+          aria-label="Abrir ou fechar o menu"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <nav class="menu-principal" aria-label="Menu principal">
+          <ul class="lista-menu">
+            <li><a class="link-menu" href="../index.html">Início</a></li>
+            <li><a class="link-menu" href="explorar.html">Explorar</a></li>
+            <li>
+              <a class="link-menu" href="minhas-inscricoes.html"
+                >Minhas Inscrições</a
+              >
+            </li>
+            <li>
+              <a class="link-menu" href="gestao-eventos.html"
+                >Gestão de Eventos</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <div class="cabecalho-acoes">
+          <a
+            class="botao-pesquisa"
+            href="explorar.html"
+            aria-label="Pesquisar eventos"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a class="botao-entrar" href="#">
+            <i class="fa-solid fa-user"></i>
+            <span class="texto-entrar">Entrar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="festival-pagina">
+      <section class="contentor festival-destaque" aria-labelledby="titulo-festival">
+        <div class="festival-imagem">
+          <img
+            src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+            alt="Multidão a celebrar num concerto com luzes coloridas"
+          />
+          <a class="festival-voltar" href="explorar.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar aos eventos
+          </a>
+        </div>
+
+        <div class="festival-introducao">
+          <span class="etiqueta-hero categoria-cultural">
+            <i class="fa-solid fa-music"></i>
+            Cultural
+          </span>
+          <h1 class="titulo-hero" id="titulo-festival">
+            Festival da
+            <span class="titulo-destaque-colorido">Cultura Jovem</span>
+          </h1>
+          <p class="texto-hero">
+            Música, arte e muita energia num só evento!
+          </p>
+
+          <ul class="festival-factos" aria-label="Informações do evento">
+            <li>
+              <i class="fa-regular fa-calendar"></i>
+              <span><strong>20 Dez, 2027</strong>18:00</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span><strong>Palácio de Congressos</strong>de Luanda</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-users"></i>
+              <span><strong>500 vagas</strong>320 disponíveis</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="cartao-inscricao" id="inscricao" aria-labelledby="titulo-inscricao">
+          <h2 id="titulo-inscricao">
+            <i class="fa-solid fa-bolt"></i>
+            Inscrição
+          </h2>
+          <p>Garante já o teu lugar neste evento incrível!</p>
+          <strong class="preco-inscricao">Gratuito</strong>
+          <a class="botao-principal" href="#sobre-evento">
+            <i class="fa-solid fa-ticket"></i>
+            Inscrever-se
+          </a>
+          <span class="nota-inscricao">
+            <i class="fa-solid fa-shield-halved"></i>
+            Inscrição segura e rápida
+          </span>
+        </aside>
+      </section>
+
+      <section class="contentor festival-informacoes" aria-label="Detalhes do festival">
+        <article class="cartao-detalhe festival-sobre" id="sobre-evento">
+          <h2 class="titulo-cartao-detalhe">
+            <i class="fa-solid fa-circle-info"></i>
+            Sobre o evento
+          </h2>
+          <p>
+            O Festival da Cultura Jovem é um encontro que celebra o talento, a
+            criatividade e a diversidade da juventude. Desde música ao vivo,
+            dança e exposições de arte até palestras inspiradoras, este evento
+            promete momentos inesquecíveis.
+          </p>
+          <div class="festival-expectativas">
+            <h3><i class="fa-solid fa-star"></i> O que esperar?</h3>
+            <ul>
+              <li><i class="fa-solid fa-circle-check"></i> Shows musicais com artistas locais e convidados</li>
+              <li><i class="fa-solid fa-circle-check"></i> Exposições de arte e moda</li>
+              <li><i class="fa-solid fa-circle-check"></i> Palestras sobre juventude e inovação</li>
+              <li><i class="fa-solid fa-circle-check"></i> Espaço gastronómico e muito mais!</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-detalhe festival-organizador">
+          <h2 class="titulo-cartao-detalhe">
+            <i class="fa-solid fa-user-group"></i>
+            Organizador
+          </h2>
+          <div class="dados-organizador">
+            <img src="../src/imagem/afrowaves-icon.svg" alt="" />
+            <div>
+              <h3>
+                AfroWaves Team
+                <i class="fa-solid fa-circle-check" aria-label="Organizador verificado"></i>
+              </h3>
+              <p>Promovendo eventos que conectam pessoas.</p>
+              <ul class="redes-organizador" aria-label="Redes sociais">
+                <li><a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a></li>
+                <li><a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></li>
+                <li><a href="https://www.linkedin.com/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="partilhar-evento">
+            <h3><i class="fa-solid fa-share-nodes"></i> Partilhar evento</h3>
+            <div class="botoes-partilha">
+              <a href="https://wa.me/?text=Festival%20da%20Cultura%20Jovem" aria-label="Partilhar no WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+              <a href="https://t.me/share/url?url=https://afrowaves.com&amp;text=Festival%20da%20Cultura%20Jovem" aria-label="Partilhar no Telegram"><i class="fa-brands fa-telegram"></i></a>
+              <a href="https://twitter.com/intent/tweet?text=Festival%20da%20Cultura%20Jovem&amp;url=https://afrowaves.com" aria-label="Partilhar no X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="mailto:?subject=Festival%20da%20Cultura%20Jovem" aria-label="Partilhar por email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <aside class="cartao-detalhe festival-resumo" aria-label="Resumo do evento">
+          <dl>
+            <div>
+              <dt><i class="fa-solid fa-tag categoria-cultural"></i> Categoria</dt>
+              <dd>Cultural</dd>
+            </div>
+            <div>
+              <dt><i class="fa-regular fa-calendar categoria-academico"></i> Data e hora</dt>
+              <dd>20 Dez, 2027 · 18:00</dd>
+            </div>
+            <div>
+              <dt><i class="fa-solid fa-location-dot categoria-musica"></i> Localização</dt>
+              <dd>Palácio de Congressos de Luanda</dd>
+            </div>
+            <div>
+              <dt><i class="fa-solid fa-users categoria-desporto"></i> Vagas disponíveis</dt>
+              <dd>320 de 500</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="secao eventos-relacionados" aria-labelledby="titulo-relacionados">
+        <div class="contentor">
+          <div class="cabecalho-secao">
+            <h2 class="titulo-secao" id="titulo-relacionados">
+              <i class="fa-solid fa-star categoria-desporto"></i>
+              Eventos relacionados
+            </h2>
+            <a class="link-ver-todos" href="explorar.html">
+              Ver todos <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="lista-de-eventos">
+            <article class="cartao-evento">
+              <div class="imagem-evento">
+                <img
+                  src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=720&amp;q=80"
+                  alt="Robô numa exposição de tecnologia"
+                  loading="lazy"
+                />
+                <span class="etiqueta-categoria categoria-academico">Académico</span>
+              </div>
+              <div class="corpo-evento">
+                <h3 class="titulo-evento">Conferência de Inovação Tecnológica 2027</h3>
+                <ul class="informacoes-evento">
+                  <li><i class="fa-regular fa-calendar"></i> 15 Dez, 2027 · 09:00</li>
+                </ul>
+                <a class="botao-detalhes" href="explorar.html">Ver detalhes</a>
+              </div>
+            </article>
+
+            <article class="cartao-evento">
+              <div class="imagem-evento">
+                <img
+                  src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&amp;fit=crop&amp;w=720&amp;q=80"
+                  alt="Obra de arte colorida numa exposição"
+                  loading="lazy"
+                />
+                <span class="etiqueta-categoria categoria-cultural">Cultural</span>
+              </div>
+              <div class="corpo-evento">
+                <h3 class="titulo-evento">Mostra de Arte Africana</h3>
+                <ul class="informacoes-evento">
+                  <li><i class="fa-regular fa-calendar"></i> 22 Dez, 2027 · 16:00</li>
+                </ul>
+                <a class="botao-detalhes" href="explorar.html">Ver detalhes</a>
+              </div>
+            </article>
+
+            <article class="cartao-evento">
+              <div class="imagem-evento">
+                <img
+                  src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&amp;fit=crop&amp;w=720&amp;q=80"
+                  alt="Bola de futebol num campo"
+                  loading="lazy"
+                />
+                <span class="etiqueta-categoria categoria-desporto">Desportivo</span>
+              </div>
+              <div class="corpo-evento">
+                <h3 class="titulo-evento">Campeonato Universitário de Futebol</h3>
+                <ul class="informacoes-evento">
+                  <li><i class="fa-regular fa-calendar"></i> 10 Jan, 2028 · 15:00</li>
+                </ul>
+                <a class="botao-detalhes" href="explorar.html">Ver detalhes</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
