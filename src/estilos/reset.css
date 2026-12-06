@@ -6,15 +6,15 @@
 
 /* Regras aplicadas a todos os elementos */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  text-decoration: none;
-  font-family: var(--fonte-principal);
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	text-decoration: none;
+	font-family: var(--fonte-principal);
 }
 
 /* Listas sem marcadores */
 ul,
 li {
-  list-style: none;
+	list-style: none;
 }

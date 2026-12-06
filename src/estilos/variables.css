@@ -1,87 +1,83 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 :root {
-  /* ---------- Cores da marca ---------- */
-  --cor-roxo: #7c3aed;
-  --cor-roxo-claro: #a855f7;
-  --cor-azul: #2563eb;
-  --cor-azul-claro: #38bdf8;
-  --cor-rosa: #ec4899;
-  --cor-laranja: #f59e0b;
-  --cor-verde: #22c55e;
-  --cor-vermelho: #ef4444;
-  --cor-branco: #ffffff;
+	/* ---------- Cores da marca ---------- */
+	--cor-roxo: #7c3aed;
+	--cor-roxo-claro: #a855f7;
+	--cor-azul: #2563eb;
+	--cor-azul-claro: #38bdf8;
+	--cor-rosa: #ec4899;
+	--cor-laranja: #f59e0b;
+	--cor-verde: #22c55e;
+	--cor-vermelho: #ef4444;
+	--cor-branco: #ffffff;
 
-  /* ---------- Fundos e superfícies ---------- */
-  --cor-fundo: #17152b;
-  --cor-fundo-escuro: #0f0d1f;
-  --cor-superficie: #211e3a;
-  --cor-superficie-transparente: rgba(33, 30, 58, 0.72);
-  --cor-borda: rgba(124, 58, 237, 0.28);
-  --cor-borda-suave: rgba(255, 255, 255, 0.08);
+	/* ---------- Fundos e superfícies ---------- */
+	--cor-fundo: #17152b;
+	--cor-fundo-escuro: #0f0d1f;
+	--cor-superficie: #211e3a;
+	--cor-superficie-transparente: rgba(33, 30, 58, 0.72);
+	--cor-borda: rgba(124, 58, 237, 0.28);
+	--cor-borda-suave: rgba(255, 255, 255, 0.08);
 
-  /* ---------- Textos ---------- */
-  --cor-texto: #ffffff;
-  --cor-texto-secundario: #c9c5e0;
-  --cor-texto-apagado: #8e89ad;
-  --cor-texto-escuro: #1e1b33;
+	/* ---------- Textos ---------- */
+	--cor-texto: #ffffff;
+	--cor-texto-secundario: #c9c5e0;
+	--cor-texto-apagado: #8e89ad;
+	--cor-texto-escuro: #1e1b33;
 
-  /* ---------- Gradientes ---------- */
-  --gradiente-principal: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
-  --gradiente-botao: linear-gradient(90deg, #7c3aed 0%, #6d28d9 100%);
-  --gradiente-texto: linear-gradient(
-    90deg,
-    #38bdf8 0%,
-    #6366f1 45%,
-    #a855f7 100%
-  );
-  --gradiente-imagem-em-falta: linear-gradient(
-    135deg,
-    #3b1a78 0%,
-    #1e2a78 55%,
-    #0f3a63 100%
-  );
+	/* ---------- Gradientes ---------- */
+	--gradiente-principal: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+	--gradiente-botao: linear-gradient(90deg, #7c3aed 0%, #6d28d9 100%);
+	--gradiente-texto: linear-gradient(90deg,
+			#38bdf8 0%,
+			#6366f1 45%,
+			#a855f7 100%);
+	--gradiente-imagem-em-falta: linear-gradient(135deg,
+			#3b1a78 0%,
+			#1e2a78 55%,
+			#0f3a63 100%);
 
-  /* ---------- Cores das categorias ---------- */
-  --cor-categoria-academico: #38bdf8;
-  --cor-categoria-cultural: #a855f7;
-  --cor-categoria-desporto: #f59e0b;
-  --cor-categoria-musica: #ec4899;
-  --cor-categoria-negocios: #3b82f6;
-  --cor-categoria-gastronomia: #ef4444;
-  --cor-categoria-moda: #60a5fa;
-  --cor-categoria-saude: #818cf8;
-  --cor-categoria-comunidade: #22c55e;
+	/* ---------- Cores das categorias ---------- */
+	--cor-categoria-academico: #38bdf8;
+	--cor-categoria-cultural: #a855f7;
+	--cor-categoria-desporto: #f59e0b;
+	--cor-categoria-musica: #ec4899;
+	--cor-categoria-negocios: #3b82f6;
+	--cor-categoria-gastronomia: #ef4444;
+	--cor-categoria-moda: #60a5fa;
+	--cor-categoria-saude: #818cf8;
+	--cor-categoria-comunidade: #22c55e;
 
-  /* ---------- Tipografia ---------- */
-  --fonte-principal: "Poppins", "Segoe UI", Arial, sans-serif;
-  --tamanho-texto-pequeno: 0.875rem;
-  --tamanho-texto: 1rem;
-  --tamanho-texto-grande: 1.125rem;
+	/* ---------- Tipografia ---------- */
+	--fonte-principal: "Poppins", "Segoe UI", Arial, sans-serif;
+	--tamanho-texto-pequeno: 0.875rem;
+	--tamanho-texto: 1rem;
+	--tamanho-texto-grande: 1.125rem;
 
-  /* ---------- Espaçamentos ---------- */
-  --espaco-xs: 0.25rem;
-  --espaco-sm: 0.5rem;
-  --espaco-md: 1rem;
-  --espaco-lg: 1.5rem;
-  --espaco-xl: 2rem;
-  --espaco-xxl: 3rem;
+	/* ---------- Espaçamentos ---------- */
+	--espaco-xs: 0.25rem;
+	--espaco-sm: 0.5rem;
+	--espaco-md: 1rem;
+	--espaco-lg: 1.5rem;
+	--espaco-xl: 2rem;
+	--espaco-xxl: 3rem;
 
-  /* ---------- Cantos arredondados ---------- */
-  --raio-pequeno: 0.5rem;
-  --raio-medio: 0.875rem;
-  --raio-grande: 1.25rem;
-  --raio-pilula: 999px;
+	/* ---------- Cantos arredondados ---------- */
+	--raio-pequeno: 0.5rem;
+	--raio-medio: 0.875rem;
+	--raio-grande: 1.25rem;
+	--raio-pilula: 999px;
 
-  /* ---------- Sombras ---------- */
-  --sombra-cartao: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --sombra-botao: 0 6px 20px rgba(124, 58, 237, 0.45);
+	/* ---------- Sombras ---------- */
+	--sombra-cartao: 0 10px 30px rgba(0, 0, 0, 0.35);
+	--sombra-botao: 0 6px 20px rgba(124, 58, 237, 0.45);
 
-  /* ---------- Transições ---------- */
-  --transicao-rapida: 0.2s ease;
-  --transicao-normal: 0.3s ease;
+	/* ---------- Transições ---------- */
+	--transicao-rapida: 0.2s ease;
+	--transicao-normal: 0.3s ease;
 
-  /* ---------- Medidas de layout ---------- */
-  --largura-maxima: 1550px;
-  --altura-cabecalho: 5.5rem;
+	/* ---------- Medidas de layout ---------- */
+	--largura-maxima: 1550px;
+	--altura-cabecalho: 5.5rem;
 }
