@@ -31,19 +31,20 @@
           <img src="../src/imagem/afrowaves-logo.svg" alt="AfroWaves" />
         </a>
 
-        <input type="checkbox" id="controlo-menu" class="controlo-menu" />
-        <label
-          for="controlo-menu"
-          class="botao-menu"
-          aria-label="Abrir ou fechar o menu"
-        >
+        <button id="botao-menu" class="botao-menu">
           <i class="fa-solid fa-bars"></i>
-        </label>
+        </button>
 
-        <nav class="menu-principal" aria-label="Menu principal">
+        <nav class="menu-principal">
           <ul class="lista-menu">
-            <li><a class="link-menu" href="../index.html">Início</a></li>
-            <li><a class="link-menu" href="explorar.html">Explorar</a></li>
+            <li>
+              <a class="link-menu link-menu-ativo" href="../index.html"
+                >Início</a
+              >
+            </li>
+            <li>
+              <a class="link-menu" href="explorar.html">Explorar</a>
+            </li>
             <li>
               <a class="link-menu" href="minhas-inscricoes.html"
                 >Minhas Inscrições</a
@@ -279,5 +280,7 @@
         </div>
       </section>
     </main>
+
+    <script src="../src/javascript/interfaces.js"></script>
   </body>
 </html>

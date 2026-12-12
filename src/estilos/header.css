@@ -7,189 +7,201 @@
 
 /* Barra fixa no topo da página */
 .cabecalho {
-	position: sticky;
-	top: 0;
-	z-index: 100;
-	height: var(--altura-cabecalho);
-	background-color: var(--cor-fundo);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--altura-cabecalho);
+  background-color: var(--cor-fundo);
 }
 
 /* Organiza os três blocos do cabeçalho numa linha */
 .cabecalho-conteudo {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--espaco-lg);
-	height: 100%;
-	max-width: var(--largura-maxima);
-	margin: 0 auto;
-	padding: 0 var(--espaco-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-lg);
+  height: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 var(--espaco-xl);
 }
 
 /* Logótipo */
 .cabecalho-logo img {
-	height: 2.75rem;
-	width: auto;
+  height: 2.75rem;
+  width: auto;
 }
 
 /* Menu principal */
 .lista-menu {
-	display: flex;
-	align-items: center;
-	gap: var(--espaco-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-xl);
 }
 
 .link-menu {
-	display: block;
-	padding: var(--espaco-md) 0;
-	color: var(--cor-texto);
-	font-weight: 500;
-	border-bottom: 2px solid transparent;
-	transition:
-		color var(--transicao-rapida),
-		border-color var(--transicao-rapida);
+  display: block;
+  padding: var(--espaco-md) 0;
+  color: var(--cor-texto);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--transicao-rapida),
+    border-color var(--transicao-rapida);
 }
 
 .link-menu:hover {
-	color: var(--cor-roxo-claro);
+  color: var(--cor-roxo-claro);
 }
 
 /* Página onde o utilizador se encontra */
-.link-menu-ativo {
-	color: var(--cor-roxo-claro);
-	border-bottom-color: var(--cor-roxo);
+.link-menu.link-menu-ativo {
+  color: var(--cor-roxo-claro);
+  border-bottom-color: var(--cor-roxo);
 }
 
 /* Pesquisa e botão "Entrar" */
 .cabecalho-acoes {
-	display: flex;
-	align-items: center;
-	gap: var(--espaco-md);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-md);
 }
 
 .botao-pesquisa {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	font-size: 1.25rem;
-	border-radius: var(--raio-pilula);
-	transition: background-color var(--transicao-rapida);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  border-radius: var(--raio-pilula);
+  transition: background-color var(--transicao-rapida);
 }
 
 .botao-pesquisa:hover {
-	background-color: var(--cor-superficie);
+  background-color: var(--cor-superficie);
 }
 
 .botao-entrar {
-	display: flex;
-	align-items: center;
-	gap: var(--espaco-sm);
-	padding: 0.75rem 1.5rem;
-	font-weight: 600;
-	color: var(--cor-branco);
-	background: var(--gradiente-botao);
-	border-radius: var(--raio-pilula);
-	box-shadow: var(--sombra-botao);
-	transition: transform var(--transicao-rapida);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  color: var(--cor-branco);
+  background: var(--gradiente-botao);
+  border-radius: var(--raio-pilula);
+  box-shadow: var(--sombra-botao);
+  transition: transform var(--transicao-rapida);
 }
 
 .botao-entrar:hover {
-	transform: translateY(-2px);
+  transform: translateY(-2px);
 }
 
 .botao-entrar:active {
-	transform: scale(0.97);
+  transform: scale(0.97);
 }
 
 /* Botão de três linhas e caixa escondida que controla o menu.
    No computador ficam escondidos. */
 .controlo-menu {
-	position: absolute;
-	opacity: 0;
-	pointer-events: none;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .botao-menu {
-	display: none;
-	align-items: center;
-	justify-content: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	font-size: 1.25rem;
-	cursor: pointer;
-	border-radius: var(--raio-medio);
-	background-color: var(--cor-superficie);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--raio-medio);
+  background-color: var(--cor-superficie);
 }
 
+.botao-menu i {
+  color: var(--cor-texto);
+  font-weight: 600;
+}
 /* Mostra o contorno quando se navega com o teclado */
 .link-menu:focus-visible,
 .botao-pesquisa:focus-visible,
 .botao-entrar:focus-visible,
 .controlo-menu:focus-visible + .botao-menu {
-	outline: 2px solid var(--cor-azul-claro);
-	outline-offset: 2px;
+  outline: 2px solid var(--cor-azul-claro);
+  outline-offset: 2px;
+}
+
+/* Estes botões nunca encolhem, para ficarem sempre quadrados */
+.botao-menu,
+.botao-pesquisa,
+.botao-entrar {
+  flex-shrink: 0; // Evita que os botões sejam reduzidos
 }
 
 /* ---------- Tablet e telemóvel ---------- */
 @media (max-width: 900px) {
-	.cabecalho-conteudo {
-		padding: 0 var(--espaco-lg);
-	}
+  .cabecalho-conteudo {
+    padding: 0 var(--espaco-lg);
+  }
 
-	/* Ordem: logótipo à esquerda, ações e botão do menu à direita */
-	.cabecalho-acoes {
-		order: 2;
-		margin-left: auto;
-	}
+  /* Ordem: logótipo à esquerda, ações e botão do menu à direita */
+  .cabecalho-acoes {
+    order: 2; 
+    margin-left: auto;
+  }
 
-	.botao-menu {
-		display: flex;
-		order: 3;
-	}
+  .botao-menu {
+    display: flex;
+    order: 3; 
+  }
 
-	/* O menu passa a ser uma lista por baixo do cabeçalho */
-	.menu-principal {
-		display: none;
-		position: absolute;
-		top: var(--altura-cabecalho);
-		left: 0;
-		right: 0;
-		padding: var(--espaco-md) var(--espaco-lg) var(--espaco-lg);
-		background-color: var(--cor-fundo-escuro);
-		border-bottom: 1px solid var(--cor-borda);
-	}
+  /* O menu passa a ser uma lista por baixo do cabeçalho */
+  .menu-principal {
+    display: none;
+    position: absolute;
+    top: var(--altura-cabecalho);
+    left: 0;
+    right: 0;
+    padding: var(--espaco-md) var(--espaco-lg) var(--espaco-lg);
+    background-color: var(--cor-fundo-escuro);
+    border-bottom: 1px solid var(--cor-borda);
+  }
 
-	.controlo-menu:checked ~ .menu-principal {
-		display: block;
-	}
+  .menu-principal.active {
+    display: block;
+  }
 
-	.lista-menu {
-		flex-direction: column;
-		align-items: stretch;
-		gap: 0;
-	}
+  .lista-menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
 
-	.link-menu {
-		border-bottom: 1px solid var(--cor-borda-suave);
-	}
+  .link-menu {
+    border-bottom: 1px solid var(--cor-borda-suave);
+  }
 }
 
 /* Telemóveis pequenos: o botão "Entrar" fica só com o ícone */
 @media (max-width: 480px) {
-	.texto-entrar {
-		display: none;
-	}
+  .texto-entrar {
+    display: none;
+  }
 
-	.botao-entrar {
-		padding: 0;
-		width: 2.75rem;
-		height: 2.75rem;
-		justify-content: center;
-	}
+  .botao-entrar {
+    padding: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    justify-content: center;
+  }
 
-	.cabecalho-logo img {
-		height: 2.25rem;
-	}
+  .cabecalho-logo img {
+    height: 2.25rem;
+  }
 }
